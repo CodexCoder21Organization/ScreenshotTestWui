@@ -60,6 +60,10 @@ if [ ! -f "$JAR_PATH" ]; then
 
   echo "Fetching kompile.cli:kompile-cli:$KOMPILE_CLI_VERSION from https://kotlin.directory/..."
   CLASSPATH=$("${coursier_command[@]}" fetch --repository https://kotlin.directory/ --repository central kompile.cli:kompile-cli:$KOMPILE_CLI_VERSION --classpath)
+  if [ -z "$CLASSPATH" ]; then
+    echo "coursier returned no classpath for kompile-cli; not writing a launcher to $JAR_PATH" >&2
+    exit 1
+  fi
 
   cat > "$JAR_PATH" <<'LAUNCHER_EOF'
 #!/bin/bash
