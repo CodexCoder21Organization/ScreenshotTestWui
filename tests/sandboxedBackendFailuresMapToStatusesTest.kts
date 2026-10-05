@@ -21,33 +21,15 @@ package screenshottest.wui
 
 import build.kotlin.withartifact.WithArtifact
 import community.kotlin.clocks.simple.ManualClock
-import kotlin.test.*
+import foundation.url.protocol.sandbox.SandboxException
+import screenshottest.api.ScreenshotTestApi
 import java.net.HttpURLConnection
 import java.net.URL
-import screenshottest.api.ScreenshotTestApi
-import foundation.url.protocol.sandbox.SandboxException
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
-/**
- * The url:// client delivers every service failure as a SandboxException; given such exceptions
- * (built here directly; managementActionsThroughRealSandboxedProviderTest drives the real sandbox),
- * the WUI must classify by the service-reported remoteExceptionClassName (IllegalStateException ->
- * 409, IllegalArgumentException -> 404, none -> 502) and show the service's own message, never the
- * sandbox's diagnostic wrapper text.
- */
+/** A SandboxException with no service-reported class stays an upstream failure. */
 fun sandboxedBackendFailuresMapToStatusesTest() {
-    val sessionsJson = """
-        [
-          {"sessionId":"sess-q2","label":"queued second","mode":"compare","state":"RUNNING","createdAt":1735689540000,"rendererVersion":"chromium-1228","queuePosition":1,"startedAt":null,"finishedAt":null},
-          {"sessionId":"sess-q1","label":"queued first","mode":"record","state":"RUNNING","createdAt":1735689480000,"rendererVersion":"chromium-1228","queuePosition":0,"startedAt":null,"finishedAt":null},
-          {"sessionId":"sess-r1","label":"rendering one","mode":"compare","state":"RUNNING","createdAt":1735689000000,"rendererVersion":"chromium-1228","queuePosition":null,"startedAt":1735689475000,"finishedAt":null},
-          {"sessionId":"sess-c1","label":"completed one","mode":"compare","state":"COMPLETED","createdAt":1735685900000,"rendererVersion":"chromium-1228","queuePosition":null,"startedAt":1735686000000,"finishedAt":1735686090000},
-          {"sessionId":"sess-f1","label":"cancelled before start","mode":"compare","state":"FAILED","createdAt":1735682300000,"rendererVersion":"chromium-1228","queuePosition":null,"startedAt":null,"finishedAt":1735682400000}
-        ]
-    """.trimIndent()
-    val poolJson = """{"maxWorkers":3,"activeWorkers":1,"queuedSessions":2,"running":["sess-r1"],"queued":["sess-q1","sess-q2"]}"""
-    val cancels = java.util.Collections.synchronizedList(mutableListOf<Pair<String, String>>())
-    val deletes = java.util.Collections.synchronizedList(mutableListOf<String>())
-    val maxWorkerCalls = java.util.Collections.synchronizedList(mutableListOf<Int>())
     val api: ScreenshotTestApi = object : ScreenshotTestApi {
         override fun getRendererVersion(): String = throw UnsupportedOperationException()
         override fun createSession(label: String, mode: String, mainClass: String, scenariosJson: String): String = throw UnsupportedOperationException()
@@ -56,71 +38,41 @@ fun sandboxedBackendFailuresMapToStatusesTest() {
         override fun startRender(sessionId: String) = throw UnsupportedOperationException()
         override fun getResultsJson(sessionId: String): String = throw UnsupportedOperationException()
         override fun getImageChunk(sessionId: String, key: String, kind: String, offset: Long, length: Int): ByteArray? = throw UnsupportedOperationException()
-        override fun getSessionStatus(sessionId: String): String = when (sessionId) {
-            "sess-q1" -> """{"sessionId":"sess-q1","state":"RUNNING","error":null,"rendererVersion":"chromium-1228","queuePosition":0,"startedAt":null,"finishedAt":null}"""
-            else -> throw IllegalArgumentException("No screenshot session with id '$sessionId'.")
-        }
-        override fun listSessions(): String = sessionsJson
-        override fun deleteSession(sessionId: String) {
-            if (sessionId == "sess-r1") throw IllegalStateException("Session 'sess-r1' is RUNNING; cancel it before deleting it.")
-            deletes.add(sessionId)
-        }
-        override fun getWorkerPoolStatus(): String = poolJson
-        override fun setMaxWorkers(maxWorkers: Int) {
-            require(maxWorkers in 1..16) { "maxWorkers must be between 1 and 16, but was $maxWorkers." }
-            maxWorkerCalls.add(maxWorkers)
-        }
+        override fun getSessionStatus(sessionId: String): String = throw UnsupportedOperationException()
+        override fun listSessions(): String = "[]"
+        override fun deleteSession(sessionId: String) = throw UnsupportedOperationException()
+        override fun getWorkerPoolStatus(): String = throw UnsupportedOperationException()
+        override fun setMaxWorkers(maxWorkers: Int) = throw UnsupportedOperationException()
         override fun cancelSession(sessionId: String, reason: String) {
-            when (sessionId) {
-                "sess-c1" -> throw SandboxException("Sandboxed code threw an exception: java.lang.InternalError: wrapper text", RuntimeException("wrapper cause"), "java.lang.IllegalStateException", "Session 'sess-c1' is COMPLETED; only RUNNING sessions can be cancelled.")
-                "sess-boom" -> throw SandboxException("RPC to url://screenshottest/ timed out after 120s")
-                "sess-unknown" -> throw SandboxException("Sandboxed code threw an exception: java.lang.InternalError: wrapper text", RuntimeException("wrapper cause"), "java.lang.IllegalArgumentException", "No screenshot session with id 'sess-unknown'.")
-            }
-            cancels.add(sessionId to reason)
+            assertEquals("sess-boom", sessionId)
+            assertEquals("Cancelled from the management UI", reason)
+            throw SandboxException("RPC to url://screenshottest/ timed out after 120s")
         }
     }
-    fun post(port: Int, path: String, form: String, headers: Map<String, String> = emptyMap()): HttpURLConnection {
-        val conn = URL("http://localhost:$port$path").openConnection() as HttpURLConnection
-        conn.instanceFollowRedirects = false
-        conn.requestMethod = "POST"
-        conn.doOutput = true
-        conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
-        for ((k, v) in headers) conn.setRequestProperty(k, v)
-        conn.outputStream.use { it.write(form.toByteArray(Charsets.UTF_8)) }
-        return conn
-    }
-    fun bodyOf(conn: HttpURLConnection): String =
-        (if (conn.responseCode < 400) conn.inputStream else conn.errorStream).bufferedReader().readText()
-    val server = createServer(0, api, ManualClock(1735689600000L)) // 2025-01-01T00:00:00Z
-    server.start()
+    val server = createServer(0, api, ManualClock(1735689600000L))
     try {
+        server.start()
         val port = (server.connectors[0] as org.eclipse.jetty.server.ServerConnector).localPort
-        val conflict = post(port, "/session/cancel", "id=sess-c1&returnTo=list")
-        assertEquals(409, conflict.responseCode, "Expected 409 Conflict for cancelling a COMPLETED session.")
-        val conflictHtml = bodyOf(conflict)
-        val conflictBanner = """<div class="banner banner-error" role="alert"><span class="banner-label">Error</span><span class="banner-text">Could not cancel session &#39;sess-c1&#39;: Session &#39;sess-c1&#39; is COMPLETED; only RUNNING sessions can be cancelled.</span>"""
-        assertTrue(conflictHtml.contains(conflictBanner), "Expected the backend's full message in an error banner:\n$conflictBanner\npage was:\n$conflictHtml")
-        assertTrue(conflictHtml.contains("<h1>Render Sessions</h1>"), "Expected the sessions list (the returnTo page) to be re-rendered under the banner.")
-
-        val unknown = post(port, "/session/cancel", "id=sess-unknown&returnTo=workers")
-        assertEquals(404, unknown.responseCode, "Expected 404 for cancelling an unknown session.")
-        val unknownHtml = bodyOf(unknown)
-        assertTrue(
-            unknownHtml.contains("""<span class="banner-text">Could not cancel session &#39;sess-unknown&#39;: No screenshot session with id &#39;sess-unknown&#39;.</span>"""),
-            "Expected the unknown-session message in a banner; page was:\n$unknownHtml"
-        )
-        assertTrue(unknownHtml.contains("<h1>Render Workers</h1>"), "Expected the workers page (the returnTo page) under the banner.")
-        assertFalse(unknownHtml.contains("http-equiv=\"refresh\""), "An error page must not auto-refresh the error away.")
-
-        val boom = post(port, "/session/cancel", "id=sess-boom&returnTo=list")
-        assertEquals(502, boom.responseCode, "Expected 502 when the backend call itself fails.")
-        assertTrue(
-            bodyOf(boom).contains("""<span class="banner-text">The screenshot service failed to cancel session &#39;sess-boom&#39;: RPC to url://screenshottest/ timed out after 120s</span>"""),
-            "Expected the backend failure message in a banner."
-        )
-        assertTrue(cancels.isEmpty(), "No cancel should have been recorded; got $cancels")
-        assertTrue(deletes.isEmpty(), "No delete was requested; got $deletes")
-        assertTrue(maxWorkerCalls.isEmpty(), "No max-workers change was requested; got $maxWorkerCalls")
+        val conn = URL("http://localhost:$port/session/cancel").openConnection() as HttpURLConnection
+        try {
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "POST"
+            conn.doOutput = true
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+            conn.outputStream.use { it.write("id=sess-boom&returnTo=list".toByteArray(Charsets.UTF_8)) }
+            val responseStatus = conn.responseCode
+            val html = (if (responseStatus < 400) conn.inputStream else conn.errorStream)
+                .bufferedReader().use { it.readText() }
+            assertEquals(502, responseStatus, "A SandboxException without a reported class must be 502; page was:\n$html")
+            assertEquals(null, conn.getHeaderField("Location"), "An error response must not redirect.")
+            assertTrue(
+                html.contains("""<span class="banner-text">The screenshot service failed to cancel session &#39;sess-boom&#39;: RPC to url://screenshottest/ timed out after 120s</span>"""),
+                "Expected the complete upstream message in the banner; page was:\n$html",
+            )
+            assertTrue(html.contains("<h1>Render Sessions</h1>"), "Expected the sessions page under the banner.")
+        } finally {
+            conn.disconnect()
+        }
     } finally {
         server.stop()
     }

@@ -89,7 +89,15 @@ import java.net.URL
 import java.security.MessageDigest
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.test.assertFalse
+import kotlin.test.assertFalse
+import kotlin.test.assertFalse
+import kotlin.test.assertFalse
 import screenshottest.api.ScreenshotTestApi
+
+
+
+
 
 fun cancelWrongStateThroughRealSandboxTest() {
     val serviceId = "screenshottest-wui-cancel-conflict-${System.nanoTime()}"
@@ -118,11 +126,7 @@ fun cancelWrongStateThroughRealSandboxTest() {
                         mapOf("sessionsJson" to "[]")
                     }
                     "cancelSession" -> {
-                        assertEquals(
-                            mapOf("sessionId" to "sess-c1", "reason" to "Cancelled from the management UI"),
-                            params,
-                            "cancelSession must use the service's sessionId and reason argument map.",
-                        )
+                        assertEquals(mapOf("sessionId" to "sess-c1", "reason" to "Cancelled from the management UI"), params, "cancelSession must use the production argument map.")
                         throw IllegalStateException("Session 'sess-c1' is COMPLETED; only RUNNING sessions can be cancelled.")
                     }
                     else -> throw IllegalArgumentException("Unexpected RPC '$path' with params $params.")
@@ -159,14 +163,16 @@ fun cancelWrongStateThroughRealSandboxTest() {
             conn.doOutput = true
             conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
             conn.outputStream.use { it.write("id=sess-c1&returnTo=list".toByteArray(Charsets.UTF_8)) }
-            assertEquals(409, conn.responseCode, "A wrong-state cancel through the sandbox must be 409.")
-            assertEquals(null, conn.getHeaderField("Location"), "An action error must render a page, not redirect.")
-            val html = (if (conn.responseCode < 400) conn.inputStream else conn.errorStream)
+            val responseStatus = conn.responseCode
+            val responseBody = (if (responseStatus < 400) conn.inputStream else conn.errorStream)
                 .bufferedReader().use { it.readText() }
+            assertEquals(409, responseStatus, "Unexpected HTTP status; response body was:\n$responseBody")
+            assertEquals(null, conn.getHeaderField("Location"), "An error response must not redirect.")
             assertTrue(
-                html.contains("""<span class="banner-text">Could not cancel session &#39;sess-c1&#39;: Session &#39;sess-c1&#39; is COMPLETED; only RUNNING sessions can be cancelled.</span>"""),
-                "Expected the entire service message in the banner; page was:\n$html",
+                responseBody.contains("""<span class="banner-text">Could not cancel session &#39;sess-c1&#39;: Session &#39;sess-c1&#39; is COMPLETED; only RUNNING sessions can be cancelled.</span>"""),
+                "Expected the complete service message in the banner; response was:\n$responseBody",
             )
+
         } finally {
             conn.disconnect()
         }
