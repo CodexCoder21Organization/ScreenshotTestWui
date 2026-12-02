@@ -1,0 +1,159 @@
+Downloading coursier 2.1.25-M26 from https://github.com/coursier/coursier/releases/download/v2.1.25-M26/coursier.jar...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 13 54.8M   13 7453k    0     0  4639k      0  0:00:12  0:00:01  0:00:11 4639k 25 54.8M   25 14.0M    0     0  5562k      0  0:00:10  0:00:02  0:00:08 7076k 36 54.8M   36 20.0M    0     0  5730k      0  0:00:09  0:00:03  0:00:06 6610k 54 54.8M   54 29.8M    0     0  6674k      0  0:00:08  0:00:04  0:00:04 7769k 71 54.8M   71 39.3M    0     0  7218k      0  0:00:07  0:00:05  0:00:02 8259k 90 54.8M   90 49.4M    0     0  7695k      0  0:00:07  0:00:06  0:00:01 8680k100 54.8M  100 54.8M    0     0  7919k      0  0:00:07  0:00:07 --:--:-- 9269k
+Fetching kompile.cli:kompile-cli:0.0.138 from https://kotlin.directory/...
+Connecting to url://buildtest/ ...
+Connected to url://buildtest/ (health=OK)
+[ConnectionClosed] Connection connection@4989fe07 closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/41432; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+An uncaught NotificationEffect bubbled up to the thread root!
+You can learn more about handling NotificationEffects at https://github.com/kotlin-algebraic-effects/
+Connection connection@4989fe07 closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/41432; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none [unhandled ConnectionClosedEffect from ConnectionCloseReasons.kt:127]
+Connected to url://buildtest/ (health=OK)
+[ConnectionClosed] Connection connection@168e229b closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/44070; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+[ERROR] Unhandled effect: foundation.url.protocol.ConnectionClosedEffect
+foundation.url.protocol.ConnectionClosedEffect: Connection connection@168e229b closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/44070; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+
+	at kotlinx.algebraiceffects.NotificationEffect.printStackTrace(AlgebraicEffectsV1-runtime.kt:256)
+	at kompile.cli.CliKt.handleCliNotificationEffect(Cli.kt:1479)
+	at kompile.cli.CliKt.handleCliNotificationEffect$default(Cli.kt:1228)
+	at kompile.cli.CliKt$runCli$results$executionResults$1$1.invoke(Cli.kt:1884)
+	at kompile.cli.CliKt$runCli$results$executionResults$1$1.invoke(Cli.kt:1883)
+	at kompile.cli.CliKt$runCli$lambda$74$$inlined$handler$2.invoke(AlgebraicEffectsV1-runtime.kt:161)
+	at kompile.cli.CliKt$runCli$lambda$74$$inlined$handler$2.invoke(AlgebraicEffectsV1-runtime.kt:161)
+	at kotlinx.algebraiceffects.NotificationEffectHandlerContainer.handle(AlgebraicEffectsV1-runtime.kt:130)
+	at kotlinx.algebraiceffects.EffectHandlerRepository.handleNotificationEffect$main(AlgebraicEffectsV1-runtime.kt:96)
+	at kotlinx.algebraiceffects.AlgebraicEffectsV1_runtimeKt.toss(AlgebraicEffectsV1-runtime.kt:170)
+	at foundation.url.protocol.ConnectionCloseReasonsKt.tossConnectionRecordToOwner$tossHere(ConnectionCloseReasons.kt:127)
+	at foundation.url.protocol.ConnectionCloseReasonsKt.tossConnectionRecordToOwner(ConnectionCloseReasons.kt:141)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder.report(ConnectionCloseReasons.kt:348)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder.handleConnection$lambda$0(ConnectionCloseReasons.kt:225)
+	at io.netty.util.concurrent.DefaultPromise.notifyListener0(DefaultPromise.java:604)
+	at io.netty.util.concurrent.DefaultPromise.notifyListeners0(DefaultPromise.java:597)
+	at io.netty.util.concurrent.DefaultPromise.notifyListenersNow(DefaultPromise.java:573)
+	at io.netty.util.concurrent.DefaultPromise.notifyListeners(DefaultPromise.java:506)
+	at io.netty.util.concurrent.DefaultPromise.setValue0(DefaultPromise.java:650)
+	at io.netty.util.concurrent.DefaultPromise.setSuccess0(DefaultPromise.java:639)
+	at io.netty.util.concurrent.DefaultPromise.trySuccess(DefaultPromise.java:119)
+	at io.netty.channel.DefaultChannelPromise.trySuccess(DefaultChannelPromise.java:84)
+	at io.netty.channel.AbstractChannel$CloseFuture.setClosed(AbstractChannel.java:1044)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.doClose0(AbstractChannel.java:618)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:594)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:489)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.close(DefaultChannelPipeline.java:1371)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:633)
+	at io.netty.channel.ChannelDuplexHandler.close(ChannelDuplexHandler.java:79)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder$CloseObserver.close(ConnectionCloseReasons.kt:291)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:635)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.close(CombinedChannelDuplexHandler.java:503)
+	at io.netty.channel.ChannelOutboundHandlerAdapter.close(ChannelOutboundHandlerAdapter.java:77)
+	at io.netty.channel.CombinedChannelDuplexHandler.close(CombinedChannelDuplexHandler.java:314)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:635)
+	at io.netty.channel.AbstractChannelHandlerContext.lambda$close$6(AbstractChannelHandlerContext.java:649)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[ConnectionClosed] Connection connection@7d6d9ede closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/40482; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+[ERROR] Unhandled effect: foundation.url.protocol.ConnectionClosedEffect
+foundation.url.protocol.ConnectionClosedEffect: Connection connection@7d6d9ede closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/40482; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+
+	at kotlinx.algebraiceffects.NotificationEffect.printStackTrace(AlgebraicEffectsV1-runtime.kt:256)
+	at kompile.cli.CliKt.handleCliNotificationEffect(Cli.kt:1479)
+	at kompile.cli.CliKt.handleCliNotificationEffect$default(Cli.kt:1228)
+	at kompile.cli.CliKt$runCli$results$executionResults$1$1.invoke(Cli.kt:1884)
+	at kompile.cli.CliKt$runCli$results$executionResults$1$1.invoke(Cli.kt:1883)
+	at kompile.cli.CliKt$runCli$lambda$74$$inlined$handler$2.invoke(AlgebraicEffectsV1-runtime.kt:161)
+	at kompile.cli.CliKt$runCli$lambda$74$$inlined$handler$2.invoke(AlgebraicEffectsV1-runtime.kt:161)
+	at kotlinx.algebraiceffects.NotificationEffectHandlerContainer.handle(AlgebraicEffectsV1-runtime.kt:130)
+	at kotlinx.algebraiceffects.EffectHandlerRepository.handleNotificationEffect$main(AlgebraicEffectsV1-runtime.kt:96)
+	at kotlinx.algebraiceffects.AlgebraicEffectsV1_runtimeKt.toss(AlgebraicEffectsV1-runtime.kt:170)
+	at foundation.url.protocol.ConnectionCloseReasonsKt.tossConnectionRecordToOwner$tossHere(ConnectionCloseReasons.kt:127)
+	at foundation.url.protocol.ConnectionCloseReasonsKt.tossConnectionRecordToOwner(ConnectionCloseReasons.kt:141)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder.report(ConnectionCloseReasons.kt:348)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder.handleConnection$lambda$0(ConnectionCloseReasons.kt:225)
+	at io.netty.util.concurrent.DefaultPromise.notifyListener0(DefaultPromise.java:604)
+	at io.netty.util.concurrent.DefaultPromise.notifyListeners0(DefaultPromise.java:597)
+	at io.netty.util.concurrent.DefaultPromise.notifyListenersNow(DefaultPromise.java:573)
+	at io.netty.util.concurrent.DefaultPromise.notifyListeners(DefaultPromise.java:506)
+	at io.netty.util.concurrent.DefaultPromise.setValue0(DefaultPromise.java:650)
+	at io.netty.util.concurrent.DefaultPromise.setSuccess0(DefaultPromise.java:639)
+	at io.netty.util.concurrent.DefaultPromise.trySuccess(DefaultPromise.java:119)
+	at io.netty.channel.DefaultChannelPromise.trySuccess(DefaultChannelPromise.java:84)
+	at io.netty.channel.AbstractChannel$CloseFuture.setClosed(AbstractChannel.java:1044)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.doClose0(AbstractChannel.java:618)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:594)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:489)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.close(DefaultChannelPipeline.java:1371)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:633)
+	at io.netty.channel.ChannelDuplexHandler.close(ChannelDuplexHandler.java:79)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder$CloseObserver.close(ConnectionCloseReasons.kt:291)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:635)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.close(CombinedChannelDuplexHandler.java:503)
+	at io.netty.channel.ChannelOutboundHandlerAdapter.close(ChannelOutboundHandlerAdapter.java:77)
+	at io.netty.channel.CombinedChannelDuplexHandler.close(CombinedChannelDuplexHandler.java:314)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:635)
+	at io.netty.channel.AbstractChannelHandlerContext.lambda$close$6(AbstractChannelHandlerContext.java:649)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Connected to url://buildtest/ (health=OK)
+[PENDING] Remote build wait expired: runId=df51ef69, lastStatus=PENDING, elapsed=1808073ms, limit=1800000ms. Resume with: scripts/test.bash --remote --attach df51ef69
+[ConnectionClosed] Connection connection@182d1b26 closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/56438; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+[ERROR] Unhandled effect: foundation.url.protocol.ConnectionClosedEffect
+foundation.url.protocol.ConnectionClosedEffect: Connection connection@182d1b26 closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/172.17.0.12/tcp/56438; remoteAddress=/ip4/198.199.106.165/tcp/35000; remotePeerId=12D3KooWLMyXNfwhcX1YsiNx3hnjk3GGSfsU1fydRa8bzrE6scMT; closedBy=unknown; cause=none
+
+	at kotlinx.algebraiceffects.NotificationEffect.printStackTrace(AlgebraicEffectsV1-runtime.kt:256)
+	at kompile.cli.CliKt.handleCliNotificationEffect(Cli.kt:1479)
+	at kompile.cli.CliKt.handleCliNotificationEffect$default(Cli.kt:1228)
+	at kompile.cli.CliKt$runCli$results$executionResults$1$1.invoke(Cli.kt:1884)
+	at kompile.cli.CliKt$runCli$results$executionResults$1$1.invoke(Cli.kt:1883)
+	at kompile.cli.CliKt$runCli$lambda$74$$inlined$handler$2.invoke(AlgebraicEffectsV1-runtime.kt:161)
+	at kompile.cli.CliKt$runCli$lambda$74$$inlined$handler$2.invoke(AlgebraicEffectsV1-runtime.kt:161)
+	at kotlinx.algebraiceffects.NotificationEffectHandlerContainer.handle(AlgebraicEffectsV1-runtime.kt:130)
+	at kotlinx.algebraiceffects.EffectHandlerRepository.handleNotificationEffect$main(AlgebraicEffectsV1-runtime.kt:96)
+	at kotlinx.algebraiceffects.AlgebraicEffectsV1_runtimeKt.toss(AlgebraicEffectsV1-runtime.kt:170)
+	at foundation.url.protocol.ConnectionCloseReasonsKt.tossConnectionRecordToOwner$tossHere(ConnectionCloseReasons.kt:127)
+	at foundation.url.protocol.ConnectionCloseReasonsKt.tossConnectionRecordToOwner(ConnectionCloseReasons.kt:141)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder.report(ConnectionCloseReasons.kt:348)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder.handleConnection$lambda$0(ConnectionCloseReasons.kt:225)
+	at io.netty.util.concurrent.DefaultPromise.notifyListener0(DefaultPromise.java:604)
+	at io.netty.util.concurrent.DefaultPromise.notifyListeners0(DefaultPromise.java:597)
+	at io.netty.util.concurrent.DefaultPromise.notifyListenersNow(DefaultPromise.java:573)
+	at io.netty.util.concurrent.DefaultPromise.notifyListeners(DefaultPromise.java:506)
+	at io.netty.util.concurrent.DefaultPromise.setValue0(DefaultPromise.java:650)
+	at io.netty.util.concurrent.DefaultPromise.setSuccess0(DefaultPromise.java:639)
+	at io.netty.util.concurrent.DefaultPromise.trySuccess(DefaultPromise.java:119)
+	at io.netty.channel.DefaultChannelPromise.trySuccess(DefaultChannelPromise.java:84)
+	at io.netty.channel.AbstractChannel$CloseFuture.setClosed(AbstractChannel.java:1044)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.doClose0(AbstractChannel.java:618)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:594)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:489)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.close(DefaultChannelPipeline.java:1371)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:633)
+	at io.netty.channel.ChannelDuplexHandler.close(ChannelDuplexHandler.java:79)
+	at foundation.url.protocol.ConnectionCloseReasonRecorder$CloseObserver.close(ConnectionCloseReasons.kt:291)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:635)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.close(CombinedChannelDuplexHandler.java:503)
+	at io.netty.channel.ChannelOutboundHandlerAdapter.close(ChannelOutboundHandlerAdapter.java:77)
+	at io.netty.channel.CombinedChannelDuplexHandler.close(CombinedChannelDuplexHandler.java:314)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:635)
+	at io.netty.channel.AbstractChannelHandlerContext.lambda$close$6(AbstractChannelHandlerContext.java:649)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
