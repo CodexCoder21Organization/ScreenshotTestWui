@@ -1,0 +1,2354 @@
+<tests>
+  <buildrule name="screenshottest.wui.buildSandboxClientFixtureResourcesJar()" success="true" time="72974" output-files="1" output-bytes="1714258" executions="1"/>
+  <buildrule name="screenshottest.wui.buildMaven()" success="true" time="65071" output-files="107" output-bytes="60301397" executions="1"/>
+  <test file="/tmp/claude-501/-code/b01594d9-0e6b-4995-81b0-c26025e4dfa1/scratchpad/sweep/ws/q001-2/workspace/ScreenshotTestWui/scripts/../tests/cancelWrongStateThroughRealSandboxTest.kts" name="screenshottest.wui.cancelWrongStateThroughRealSandboxTest" success="false" time="5359">
+    <stacktrace>java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233588188;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+</stacktrace>
+    <console-output>[main] INFO org.eclipse.jetty.server.Server - jetty-11.0.20; built: 2024-01-29T21:04:22.394Z; git: 922f8dc188f7011e60d0361de585fd4ac4d63064; jvm 21.0.13.1+2-LTS
+[main] INFO org.eclipse.jetty.server.session.DefaultSessionIdManager - Session workerName=node0
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@585ac855{/,null,AVAILABLE}
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Started ServerConnector@1db0ec27{HTTP/1.1, (http/1.1)}{0.0.0.0:41445}
+[main] INFO org.eclipse.jetty.server.Server - Started Server@537b32ef{STARTING}[11.0.20,sto=0] @1537ms
+[RELAY-RPC-PROVIDER-FAILED] requestId=req-2 method=screenshottest-wui-cancel-conflict-177959846554968/cancelSession providerPeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq reason=handler-error cause=INTERNAL_ERROR: Session &apos;sess-c1&apos; is COMPLETED; only RUNNING sessions can be cancelled.
+[main] INFO org.eclipse.jetty.server.Server - Stopped Server@537b32ef{STOPPING}[11.0.20,sto=0]
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Stopped ServerConnector@1db0ec27{HTTP/1.1, (http/1.1)}{0.0.0.0:0}
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@585ac855{/,null,STOPPED}
+Closing root connection to 12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq/screenshottest-wui-cancel-conflict-177959846554968: reason=EXPLICIT_CLOSE, pendingClientRequests=0, initiatedBy=UrlProtocol2.close
+[ConnectionClosed] Connection connection@431b371b closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/127.0.0.1/tcp/51576; remoteAddress=/ip4/127.0.0.1/tcp/41833; remotePeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq; closedBy=foundation.url.protocol.AwaitedResponseOutbox.closeFromPipeline; cause=none. Root link connection@431b371b: localPeerId=12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7; remotePeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq; localEndpoint=/ip4/127.0.0.1/tcp/51576; remoteEndpoint=/ip4/127.0.0.1/tcp/41833; openedAtMillis=1796233585856; substreamIds=[outbound:5, inbound:2]; inFlightSubstreams=2; reason=none; initiatedBy=LOCAL_CLOSE; remoteReportedReason=not received.
+[ConnectionClosed] Connection connection@4583b9a3 closed: initiator=REMOTE_END_OF_STREAM; direction=inbound; localAddress=/ip4/127.0.0.1/tcp/41833; remoteAddress=/ip4/127.0.0.1/tcp/51576; remotePeerId=12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7; closedBy=none; cause=none. Root link connection@4583b9a3: localPeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq; remotePeerId=12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7; localEndpoint=/ip4/127.0.0.1/tcp/41833; remoteEndpoint=/ip4/127.0.0.1/tcp/51576; openedAtMillis=1796233585857; substreamIds=[inbound:5, outbound:2]; inFlightSubstreams=2; reason=none; initiatedBy=REMOTE_END_OF_STREAM; remoteReportedReason=not received.
+An uncaught NotificationEffect bubbled up to the thread root!
+You can learn more about handling NotificationEffects at https://github.com/kotlin-algebraic-effects/
+Relay finished disconnect cleanup for peer &apos;12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7&apos;; cached announcement removed: false [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+Relay finished disconnect cleanup for peer &apos;12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq&apos;; cached announcement removed: true [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+Caused by: java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233588188;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	... 2 more
+</console-output>
+  </test>
+  <attempt-history file="/tmp/claude-501/-code/b01594d9-0e6b-4995-81b0-c26025e4dfa1/scratchpad/sweep/ws/q001-2/workspace/ScreenshotTestWui/scripts/../tests/cancelWrongStateThroughRealSandboxTest.kts" name="screenshottest.wui.cancelWrongStateThroughRealSandboxTest">
+    <attempt number="1" success="false" time="5359">
+      <stacktrace>java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233588188;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+</stacktrace>
+      <console-output>[main] INFO org.eclipse.jetty.server.Server - jetty-11.0.20; built: 2024-01-29T21:04:22.394Z; git: 922f8dc188f7011e60d0361de585fd4ac4d63064; jvm 21.0.13.1+2-LTS
+[main] INFO org.eclipse.jetty.server.session.DefaultSessionIdManager - Session workerName=node0
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@585ac855{/,null,AVAILABLE}
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Started ServerConnector@1db0ec27{HTTP/1.1, (http/1.1)}{0.0.0.0:41445}
+[main] INFO org.eclipse.jetty.server.Server - Started Server@537b32ef{STARTING}[11.0.20,sto=0] @1537ms
+[RELAY-RPC-PROVIDER-FAILED] requestId=req-2 method=screenshottest-wui-cancel-conflict-177959846554968/cancelSession providerPeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq reason=handler-error cause=INTERNAL_ERROR: Session &apos;sess-c1&apos; is COMPLETED; only RUNNING sessions can be cancelled.
+[main] INFO org.eclipse.jetty.server.Server - Stopped Server@537b32ef{STOPPING}[11.0.20,sto=0]
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Stopped ServerConnector@1db0ec27{HTTP/1.1, (http/1.1)}{0.0.0.0:0}
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@585ac855{/,null,STOPPED}
+Closing root connection to 12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq/screenshottest-wui-cancel-conflict-177959846554968: reason=EXPLICIT_CLOSE, pendingClientRequests=0, initiatedBy=UrlProtocol2.close
+[ConnectionClosed] Connection connection@431b371b closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/127.0.0.1/tcp/51576; remoteAddress=/ip4/127.0.0.1/tcp/41833; remotePeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq; closedBy=foundation.url.protocol.AwaitedResponseOutbox.closeFromPipeline; cause=none. Root link connection@431b371b: localPeerId=12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7; remotePeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq; localEndpoint=/ip4/127.0.0.1/tcp/51576; remoteEndpoint=/ip4/127.0.0.1/tcp/41833; openedAtMillis=1796233585856; substreamIds=[outbound:5, inbound:2]; inFlightSubstreams=2; reason=none; initiatedBy=LOCAL_CLOSE; remoteReportedReason=not received.
+[ConnectionClosed] Connection connection@4583b9a3 closed: initiator=REMOTE_END_OF_STREAM; direction=inbound; localAddress=/ip4/127.0.0.1/tcp/41833; remoteAddress=/ip4/127.0.0.1/tcp/51576; remotePeerId=12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7; closedBy=none; cause=none. Root link connection@4583b9a3: localPeerId=12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq; remotePeerId=12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7; localEndpoint=/ip4/127.0.0.1/tcp/41833; remoteEndpoint=/ip4/127.0.0.1/tcp/51576; openedAtMillis=1796233585857; substreamIds=[inbound:5, outbound:2]; inFlightSubstreams=2; reason=none; initiatedBy=REMOTE_END_OF_STREAM; remoteReportedReason=not received.
+An uncaught NotificationEffect bubbled up to the thread root!
+You can learn more about handling NotificationEffects at https://github.com/kotlin-algebraic-effects/
+Relay finished disconnect cleanup for peer &apos;12D3KooWAwVYHutMsoTS8C4A3YkfbczexqPEAUneH4jZUDJyGNo7&apos;; cached announcement removed: false [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+Relay finished disconnect cleanup for peer &apos;12D3KooWSjSVkYQ1ytjUKZpY6FJD4RrfhL3fv69hbnJvFqbEFZmq&apos;; cached announcement removed: true [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+Caused by: java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233588188;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	... 2 more
+</console-output>
+    </attempt>
+    <attempt number="2" success="false" time="5320">
+      <stacktrace>java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233592904;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+</stacktrace>
+      <console-output>[main] INFO org.eclipse.jetty.server.Server - jetty-11.0.20; built: 2024-01-29T21:04:22.394Z; git: 922f8dc188f7011e60d0361de585fd4ac4d63064; jvm 21.0.13.1+2-LTS
+[main] INFO org.eclipse.jetty.server.session.DefaultSessionIdManager - Session workerName=node0
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@648ee871{/,null,AVAILABLE}
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Started ServerConnector@6979efad{HTTP/1.1, (http/1.1)}{0.0.0.0:45103}
+[main] INFO org.eclipse.jetty.server.Server - Started Server@6e4ea0bd{STARTING}[11.0.20,sto=0] @2199ms
+[RELAY-RPC-PROVIDER-FAILED] requestId=req-2 method=screenshottest-wui-cancel-conflict-177964978081470/cancelSession providerPeerId=12D3KooWSKyMGUnUdhDTcJJ3dK6Q1M3yVby7ij2c65rnk9cbji17 reason=handler-error cause=INTERNAL_ERROR: Session &apos;sess-c1&apos; is COMPLETED; only RUNNING sessions can be cancelled.
+[main] INFO org.eclipse.jetty.server.Server - Stopped Server@6e4ea0bd{STOPPING}[11.0.20,sto=0]
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Stopped ServerConnector@6979efad{HTTP/1.1, (http/1.1)}{0.0.0.0:0}
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@648ee871{/,null,STOPPED}
+Closing root connection to 12D3KooWSKyMGUnUdhDTcJJ3dK6Q1M3yVby7ij2c65rnk9cbji17/shared-root: reason=EXPLICIT_CLOSE, pendingClientRequests=0, initiatedBy=UrlProtocol2.close
+[ConnectionClosed] Connection connection@66e6c4c4 closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/127.0.0.1/tcp/54064; remoteAddress=/ip4/127.0.0.1/tcp/38911; remotePeerId=12D3KooWSKyMGUnUdhDTcJJ3dK6Q1M3yVby7ij2c65rnk9cbji17; closedBy=foundation.url.protocol.AwaitedResponseOutbox.closeFromPipeline; cause=none. Root link connection@66e6c4c4: localPeerId=12D3KooWA9P1SVqrjiirPJgFDNRMHJ7CNCVqWzF1dG3SYGjivWcy; remotePeerId=12D3KooWSKyMGUnUdhDTcJJ3dK6Q1M3yVby7ij2c65rnk9cbji17; localEndpoint=/ip4/127.0.0.1/tcp/54064; remoteEndpoint=/ip4/127.0.0.1/tcp/38911; openedAtMillis=1796233591645; substreamIds=[outbound:5, inbound:2, outbound:13]; inFlightSubstreams=3; reason=none; initiatedBy=LOCAL_CLOSE; remoteReportedReason=not received.
+[ConnectionClosed] Connection connection@41e3c6ba closed: initiator=REMOTE_END_OF_STREAM; direction=inbound; localAddress=/ip4/127.0.0.1/tcp/38911; remoteAddress=/ip4/127.0.0.1/tcp/54064; remotePeerId=12D3KooWA9P1SVqrjiirPJgFDNRMHJ7CNCVqWzF1dG3SYGjivWcy; closedBy=none; cause=none. Root link connection@41e3c6ba: localPeerId=12D3KooWSKyMGUnUdhDTcJJ3dK6Q1M3yVby7ij2c65rnk9cbji17; remotePeerId=12D3KooWA9P1SVqrjiirPJgFDNRMHJ7CNCVqWzF1dG3SYGjivWcy; localEndpoint=/ip4/127.0.0.1/tcp/38911; remoteEndpoint=/ip4/127.0.0.1/tcp/54064; openedAtMillis=1796233591643; substreamIds=[inbound:5, outbound:2, inbound:13]; inFlightSubstreams=3; reason=none; initiatedBy=REMOTE_END_OF_STREAM; remoteReportedReason=not received.
+Relay finished disconnect cleanup for peer &apos;12D3KooWA9P1SVqrjiirPJgFDNRMHJ7CNCVqWzF1dG3SYGjivWcy&apos;; cached announcement removed: false [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+An uncaught NotificationEffect bubbled up to the thread root!
+You can learn more about handling NotificationEffects at https://github.com/kotlin-algebraic-effects/
+Relay finished disconnect cleanup for peer &apos;12D3KooWSKyMGUnUdhDTcJJ3dK6Q1M3yVby7ij2c65rnk9cbji17&apos;; cached announcement removed: true [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+Caused by: java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233592904;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	... 2 more
+</console-output>
+    </attempt>
+    <attempt number="3" success="false" time="5931">
+      <stacktrace>java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233599546;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+</stacktrace>
+      <console-output>[main] INFO org.eclipse.jetty.server.Server - jetty-11.0.20; built: 2024-01-29T21:04:22.394Z; git: 922f8dc188f7011e60d0361de585fd4ac4d63064; jvm 21.0.13.1+2-LTS
+[main] INFO org.eclipse.jetty.server.session.DefaultSessionIdManager - Session workerName=node0
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@5bb8f9e2{/,null,AVAILABLE}
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Started ServerConnector@5dda14d0{HTTP/1.1, (http/1.1)}{0.0.0.0:46705}
+[main] INFO org.eclipse.jetty.server.Server - Started Server@7dc51783{STARTING}[11.0.20,sto=0] @3620ms
+[RELAY-RPC-PROVIDER-FAILED] requestId=req-2 method=screenshottest-wui-cancel-conflict-177970433637639/cancelSession providerPeerId=12D3KooWJXvEZ7RTJ5uSWj6pDdFt7hpaEPY2WoT5uH8cnKtFUjQa reason=handler-error cause=INTERNAL_ERROR: Session &apos;sess-c1&apos; is COMPLETED; only RUNNING sessions can be cancelled.
+[main] INFO org.eclipse.jetty.server.Server - Stopped Server@7dc51783{STOPPING}[11.0.20,sto=0]
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Stopped ServerConnector@5dda14d0{HTTP/1.1, (http/1.1)}{0.0.0.0:0}
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@5bb8f9e2{/,null,STOPPED}
+Closing root connection to 12D3KooWJXvEZ7RTJ5uSWj6pDdFt7hpaEPY2WoT5uH8cnKtFUjQa/shared-root: reason=EXPLICIT_CLOSE, pendingClientRequests=0, initiatedBy=UrlProtocol2.close
+[ConnectionClosed] Connection connection@1f9e40ff closed: initiator=REMOTE_END_OF_STREAM; direction=inbound; localAddress=/ip4/127.0.0.1/tcp/38737; remoteAddress=/ip4/127.0.0.1/tcp/37760; remotePeerId=12D3KooWJG4db9DKiogTLYaZGLBvCC1msf4ws3ktK259g1eb5TCP; closedBy=none; cause=none. Root link connection@1f9e40ff: localPeerId=12D3KooWJXvEZ7RTJ5uSWj6pDdFt7hpaEPY2WoT5uH8cnKtFUjQa; remotePeerId=12D3KooWJG4db9DKiogTLYaZGLBvCC1msf4ws3ktK259g1eb5TCP; localEndpoint=/ip4/127.0.0.1/tcp/38737; remoteEndpoint=/ip4/127.0.0.1/tcp/37760; openedAtMillis=1796233598431; substreamIds=[inbound:5, outbound:2]; inFlightSubstreams=2; reason=none; initiatedBy=REMOTE_END_OF_STREAM; remoteReportedReason=not received.
+[ConnectionClosed] Connection connection@445ebb82 closed: initiator=LOCAL_CLOSE; direction=outbound; localAddress=/ip4/127.0.0.1/tcp/37760; remoteAddress=/ip4/127.0.0.1/tcp/38737; remotePeerId=12D3KooWJXvEZ7RTJ5uSWj6pDdFt7hpaEPY2WoT5uH8cnKtFUjQa; closedBy=foundation.url.protocol.AwaitedResponseOutbox.closeFromPipeline; cause=none. Root link connection@445ebb82: localPeerId=12D3KooWJG4db9DKiogTLYaZGLBvCC1msf4ws3ktK259g1eb5TCP; remotePeerId=12D3KooWJXvEZ7RTJ5uSWj6pDdFt7hpaEPY2WoT5uH8cnKtFUjQa; localEndpoint=/ip4/127.0.0.1/tcp/37760; remoteEndpoint=/ip4/127.0.0.1/tcp/38737; openedAtMillis=1796233598432; substreamIds=[outbound:5, inbound:2]; inFlightSubstreams=2; reason=none; initiatedBy=LOCAL_CLOSE; remoteReportedReason=not received.
+An uncaught NotificationEffect bubbled up to the thread root!
+You can learn more about handling NotificationEffects at https://github.com/kotlin-algebraic-effects/
+Relay finished disconnect cleanup for peer &apos;12D3KooWJXvEZ7RTJ5uSWj6pDdFt7hpaEPY2WoT5uH8cnKtFUjQa&apos;; cached announcement removed: true [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+Relay finished disconnect cleanup for peer &apos;12D3KooWJG4db9DKiogTLYaZGLBvCC1msf4ws3ktK259g1eb5TCP&apos;; cached announcement removed: false [unhandled RelayDisconnectedPeerCleanupEffect from RelayService.kt:13470]
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at community.kotlin.kompile.testrunner.bootstrap.BootstrapRunner.main(BootstrapRunner.java:449)
+Caused by: java.lang.AssertionError: Unexpected HTTP status; response body was:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;ScreenshotTest - Sessions&lt;/title&gt;
+&lt;style&gt;
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-link: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --gray: #8b949e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 24px 0 12px; }
+.subtitle { color: var(--text-secondary); margin-bottom: 16px; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+thead { background: var(--bg-tertiary); }
+th, td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { font-weight: 600; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &apos;Liberation Mono&apos;, &apos;Courier New&apos;, monospace; }
+.nowrap { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-pending { background: #30363d; color: var(--gray); }
+.badge-provisioning { background: #1f2d40; color: var(--blue); }
+.badge-building { background: #1f2d40; color: var(--blue); }
+.badge-destroying { background: #2d2207; color: var(--yellow); }
+.badge-completed { background: #12261e; color: var(--green); }
+.badge-failed { background: #2d1215; color: var(--red); }
+/* Deliberately static: a session waiting for a worker is also RUNNING, so a pulsing RUNNING badge
+ * would present queued sessions as active. The Phase badge carries Queued #n vs Rendering. */
+.badge-running { background: #1f2d40; color: var(--blue); }
+.row-status-pending td { background: #1d2229; }
+.row-status-provisioning td { background: #18202a; }
+.row-status-completed td { background: #151e21; }
+.row-status-failed td { background: #1c191f; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.error-card { border-color: var(--red); }
+.info-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.info-value { font-size: 16px; font-weight: 600; word-break: break-word; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gray { color: var(--gray); }
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+nav a { margin-right: 16px; font-weight: 600; }
+nav .brand { margin-right: 24px; font-weight: 700; color: var(--text-primary); }
+/* Outcome banners: a notice after a successful action, an error when the backend refused one. */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+.banner-notice { background: #12261e; border-color: #238636; color: var(--text-primary); }
+.banner-error { background: #2d1215; border-color: var(--red); color: var(--text-primary); }
+.banner-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; padding-top: 2px; }
+.banner-notice .banner-label { color: var(--green); }
+.banner-error .banner-label { color: var(--red); }
+.banner-text { flex: 1; word-break: break-word; }
+.banner-dismiss {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.banner-dismiss:hover, .banner-dismiss:focus { color: var(--text-primary); }
+/* Row / page actions: small inline POST forms. */
+form.inline-action { display: inline; margin: 0; }
+.actions-cell { white-space: nowrap; }
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.btn:hover, .btn:focus { border-color: var(--text-secondary); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover, .btn-danger:focus { background: #2d1215; border-color: var(--red); }
+.btn-primary { background: #238636; border-color: #2ea043; color: #ffffff; }
+.text-input {
+    font: inherit;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; }
+.form-caption { font-size: 12px; color: var(--text-secondary); }
+.panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.panel h2 { margin-top: 0; font-size: 16px; }
+.info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+    margin-left: 4px;
+    cursor: help;
+    font-style: normal;
+}
+.table-scroll { overflow-x: auto; margin-bottom: 16px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll th, .table-scroll td { padding: 8px 12px; }
+.refresh-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.badge-queued { background: #2d2207; color: var(--yellow); }
+.date-cell .date-relative { font-weight: 600; }
+.date-cell .date-local, .date-cell .date-utc { font-size: 12px; color: var(--text-secondary); }
+/* Per-key screenshot gallery: the actual / golden / diff thumbnails for one image key,
+ * laid out side by side under the results row. Each image is streamed by /image and is at
+ * most the viewport-wide capture, so it is capped and scrolls rather than blowing up the row. */
+.shot-block { margin: 0 0 20px; }
+.shot-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.shot-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    max-width: 380px;
+}
+.shot-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.shot img {
+    display: block;
+    max-width: 360px;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(-45deg, #1c2128 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c2128 75%),
+        linear-gradient(-45deg, transparent 75%, #1c2128 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;
+    &lt;span class=&quot;brand&quot;&gt;ScreenshotTest&lt;/span&gt;
+    &lt;a href=&quot;/&quot;&gt;Sessions&lt;/a&gt;
+    &lt;a href=&quot;/workers&quot;&gt;Workers&lt;/a&gt;
+    &lt;a href=&quot;/health&quot;&gt;Health&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;banner banner-error&quot; role=&quot;alert&quot;&gt;&lt;span class=&quot;banner-label&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;banner-text&quot;&gt;The screenshot service failed to cancel session &amp;#39;sess-c1&amp;#39;: Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :
+foundation.url.resolver.UrlResolutionException: RPC request &amp;#39;cancelSession&amp;#39; failed: INTERNAL_ERROR - Session &amp;#39;sess-c1&amp;#39; is COMPLETED; only RUNNING sessions can be cancelled. cause: null&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;banner-dismiss&quot; aria-label=&quot;Dismiss&quot; title=&quot;Dismiss&quot; onclick=&quot;this.parentNode.parentNode.removeChild(this.parentNode)&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;Render Sessions&lt;/h1&gt;&lt;p class=&quot;subtitle&quot;&gt;0 sessions, newest first &amp;middot; &lt;a href=&quot;/workers&quot;&gt;worker pool&lt;/a&gt;&lt;/p&gt;&lt;div class=&quot;empty-state&quot;&gt;No render sessions yet. Submit a WUI to url://screenshottest/ to capture golden screenshots.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+(function() {
+    var serverNowMs = 1796233599546;
+    var nowOffset = serverNowMs - Date.now();
+    function relativeTime(ts) {
+        var now = Date.now() + nowOffset;
+        var diff = now - ts;
+        if (diff &lt; 0) return &apos;just now&apos;;
+        var seconds = Math.floor(diff / 1000);
+        if (seconds &lt; 60) return seconds + &apos; second&apos; + (seconds !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var minutes = Math.floor(seconds / 60);
+        if (minutes &lt; 60) return minutes + &apos; minute&apos; + (minutes !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var hours = Math.floor(minutes / 60);
+        if (hours &lt; 24) return hours + &apos; hour&apos; + (hours !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+        var days = Math.floor(hours / 24);
+        return days + &apos; day&apos; + (days !== 1 ? &apos;s&apos; : &apos;&apos;) + &apos; ago&apos;;
+    }
+    function formatLocal(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZoneName:&apos;short&apos;});
+    }
+    function formatUTC(d) {
+        return d.toLocaleString(undefined, {year:&apos;numeric&apos;,month:&apos;short&apos;,day:&apos;numeric&apos;,hour:&apos;2-digit&apos;,minute:&apos;2-digit&apos;,second:&apos;2-digit&apos;,timeZone:&apos;UTC&apos;}) + &apos; UTC&apos;;
+    }
+    function isUTC() { return new Date().getTimezoneOffset() === 0; }
+    var cells = document.querySelectorAll(&apos;.date-cell&apos;);
+    for (var i = 0; i &lt; cells.length; i++) {
+        var ts = parseInt(cells[i].getAttribute(&apos;data-timestamp&apos;), 10);
+        if (!ts || ts &lt;= 0) { cells[i].textContent = &apos;-&apos;; continue; }
+        var d = new Date(ts);
+        var html = &apos;&lt;div class=&quot;date-relative&quot;&gt;&apos; + relativeTime(ts) + &apos;&lt;/div&gt;&apos;;
+        html += &apos;&lt;div class=&quot;date-local&quot;&gt;&apos; + formatLocal(d) + &apos;&lt;/div&gt;&apos;;
+        if (!isUTC()) { html += &apos;&lt;div class=&quot;date-utc&quot;&gt;&apos; + formatUTC(d) + &apos;&lt;/div&gt;&apos;; }
+        cells[i].innerHTML = html;
+    }
+    function refreshRelativeTimes() {
+        var cs = document.querySelectorAll(&apos;.date-cell&apos;);
+        for (var k = 0; k &lt; cs.length; k++) {
+            var t = parseInt(cs[k].getAttribute(&apos;data-timestamp&apos;), 10);
+            if (!t || t &lt;= 0) continue;
+            var rel = cs[k].querySelector(&apos;.date-relative&apos;);
+            if (rel) rel.textContent = relativeTime(t);
+        }
+    }
+    setInterval(refreshRelativeTimes, 1000);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+. Expected &lt;409&gt;, actual &lt;502&gt;.
+	at kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)
+	at kotlin.test.Asserter$DefaultImpls.assertTrue(Assertions.kt:652)
+	at kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)
+	at kotlin.test.Asserter$DefaultImpls.assertEquals(Assertions.kt:671)
+	at kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:63)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at screenshottest.wui.CancelWrongStateThroughRealSandboxTestKt.cancelWrongStateThroughRealSandboxTest(cancelWrongStateThroughRealSandboxTest.kt:203)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at kompile.TestRunner.executeTest(TestRunner.kt:248)
+	at kompile.PreparedTestRunner.executeTest(TestRunner.kt:302)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	... 2 more
+</console-output>
+    </attempt>
+  </attempt-history>
+</tests>
