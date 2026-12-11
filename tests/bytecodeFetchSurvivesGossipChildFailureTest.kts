@@ -27,6 +27,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertContentEquals
+import kotlin.test.assertTrue
 
 // The measured healthy run took 22.7 seconds; 60 seconds leaves room for node startup.
 @build.kotlin.annotations.Timeout(60)
@@ -93,6 +94,10 @@ fun bytecodeFetchSurvivesGossipChildFailureTest() {
             emptyList(), emptyList(), emptyList(), emptyMap(), 1
         )
         node.awaitGossipIdle().get(10, TimeUnit.SECONDS)
+        assertTrue(
+            node.getGossipSendDiagnostics(peer.peerId).failures > 0,
+            "An unrelated gossip child must actually fail while the bytecode reply is held"
+        )
         release.countDown()
         val reply = pending.get(10, TimeUnit.SECONDS)
         if (reply.isFailure) {
