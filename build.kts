@@ -18,18 +18,18 @@ val dependencies = resolveDependencies2(
     // Jakarta Servlet API
     MavenPrebuilt2("jakarta.servlet:jakarta.servlet-api:5.0.0"),
     // UrlResolver and UrlProtocol — the WUI connects to url://screenshottest/ as a typed proxy.
-    // Resolver 0.0.1171 pairs protocol 0.0.503, libp2p snapshot-26 and SJVM 0.0.50; the four MUST
-    // move together. Kept in lockstep with BuildTestWui, which runs the same set in production.
-    MavenPrebuilt2("foundation.url:resolver:0.0.1171", resolveTransitiveDependencies = false),
-    MavenPrebuilt2("foundation.url:protocol:0.0.503", resolveTransitiveDependencies = false),
+    // Resolver 0.0.1408 preserves an active RPC parent when an unrelated gossip child fails.
+    // Use its published dependency closure so the protocol, sandbox and transport stay compatible.
+    MavenPrebuilt2("foundation.url:resolver:0.0.1408"),
+    MavenPrebuilt2("foundation.url:protocol:0.0.1512", resolveTransitiveDependencies = false),
     // SJVM for sandboxed execution (required by UrlResolver.openSandboxedConnection).
     // Must be >= 0.0.47: older releases take a suspending class-loader mutex on every class lookup
     // (https://github.com/CodexCoder21Organization/sandboxjvm/pull/93), so a session page's
     // concurrent thumbnail requests queue behind one another for 40+ seconds and ContainerNursery
     // answers 503 (tests/imageEndpointConcurrentSandboxedLoadsTest.kts).
-    MavenPrebuilt2("net.javadeploy.sjvm:libSJVM-jvm:0.0.50"),
-    MavenPrebuilt2("net.javadeploy.sjvm:avianStdlibHelper-jvm:0.0.50"),
-    MavenPrebuilt2("net.javadeploy.sjvm:stdlibHelperCommon-jvm:0.0.50"),
+    MavenPrebuilt2("net.javadeploy.sjvm:libSJVM-jvm:0.0.65"),
+    MavenPrebuilt2("net.javadeploy.sjvm:avianStdlibHelper-jvm:0.0.65"),
+    MavenPrebuilt2("net.javadeploy.sjvm:stdlibHelperCommon-jvm:0.0.65"),
     // ASM for bytecode manipulation (required by UrlResolver sandbox proxy generation)
     MavenPrebuilt2("org.ow2.asm:asm:9.8"),
     MavenPrebuilt2("org.ow2.asm:asm-commons:9.8"),
@@ -60,7 +60,7 @@ val dependencies = resolveDependencies2(
     MavenPrebuilt2("org.slf4j:slf4j-api:1.7.36"),
     MavenPrebuilt2("org.slf4j:slf4j-simple:2.0.9"),
     // libp2p
-    MavenPrebuilt2("community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-26"),
+    MavenPrebuilt2("community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-57"),
     MavenPrebuilt2("com.google.protobuf:protobuf-java:3.25.1"),
     MavenPrebuilt2("tech.pegasys:noise-java:22.1.0"),
     // Netty (for libp2p)

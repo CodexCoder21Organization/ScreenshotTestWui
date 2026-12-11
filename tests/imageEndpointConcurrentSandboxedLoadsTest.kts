@@ -7,11 +7,11 @@
 @file:WithArtifact("org.eclipse.jetty:jetty-util:11.0.20")
 @file:WithArtifact("org.eclipse.jetty:jetty-security:11.0.20")
 @file:WithArtifact("jakarta.servlet:jakarta.servlet-api:5.0.0")
-@file:WithArtifact("foundation.url:resolver:0.0.1171")
-@file:WithArtifact("foundation.url:protocol:0.0.503")
-@file:WithArtifact("net.javadeploy.sjvm:libSJVM-jvm:0.0.50")
-@file:WithArtifact("net.javadeploy.sjvm:avianStdlibHelper-jvm:0.0.50")
-@file:WithArtifact("net.javadeploy.sjvm:stdlibHelperCommon-jvm:0.0.50")
+@file:WithArtifact("foundation.url:resolver:0.0.1408")
+@file:WithArtifact("foundation.url:protocol:0.0.1512")
+@file:WithArtifact("net.javadeploy.sjvm:libSJVM-jvm:0.0.65")
+@file:WithArtifact("net.javadeploy.sjvm:avianStdlibHelper-jvm:0.0.65")
+@file:WithArtifact("net.javadeploy.sjvm:stdlibHelperCommon-jvm:0.0.65")
 @file:WithArtifact("org.ow2.asm:asm:9.8")
 @file:WithArtifact("org.ow2.asm:asm-commons:9.8")
 @file:WithArtifact("org.ow2.asm:asm-util:9.8")
@@ -30,7 +30,7 @@
 @file:WithArtifact("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0")
 @file:WithArtifact("org.slf4j:slf4j-api:1.7.36")
 @file:WithArtifact("org.slf4j:slf4j-simple:2.0.9")
-@file:WithArtifact("community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-26")
+@file:WithArtifact("community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-57")
 @file:WithArtifact("com.google.protobuf:protobuf-java:3.25.1")
 @file:WithArtifact("tech.pegasys:noise-java:22.1.0")
 @file:WithArtifact("io.netty:netty-buffer:4.2.10.Final")
@@ -225,11 +225,11 @@ fun imageEndpointConcurrentSandboxedLoadsTest() {
         // Which sandbox stack this JVM actually loaded, so a slow run shows whether an older SJVM or
         // resolver reached the classpath (SJVM releases before 0.0.47 serialize concurrent calls).
         val loadedStack = listOf(
-            "net.javadeploy.sjvm.impl.SJVMImpl",
-            "foundation.url.resolver.UrlResolver",
-            "foundation.url.protocol.ServiceHandler",
-        ).joinToString(", ") { name ->
-            val location = Class.forName(name).protectionDomain.codeSource?.location?.path ?: "unknown"
+            net.javadeploy.sjvm.api.SJVM::class.java,
+            UrlResolver::class.java,
+            ServiceHandler::class.java,
+        ).joinToString(", ") { type ->
+            val location = type.protectionDomain.codeSource?.location?.path ?: "unknown"
             location.substringAfterLast('/')
         }
         assertTrue(
