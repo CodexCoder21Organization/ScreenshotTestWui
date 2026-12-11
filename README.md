@@ -122,6 +122,10 @@ server.stop()
 anchors the browser-side relative-time math to the server's render instant, which is what makes a
 fixed-clock render reproducible enough to golden-screenshot.
 
+The client uses UrlResolver 0.0.1408 with its published dependency set (UrlProtocol 0.0.1512,
+libp2p snapshot-57 and SJVM 0.0.65). A failed gossip child no longer cancels a service-code download
+on the shared connection.
+
 For production wiring, `main()` connects to the live service through `ScreenshotTestClient`, which
 opens a sandboxed typed proxy:
 
