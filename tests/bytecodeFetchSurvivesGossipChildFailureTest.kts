@@ -16,6 +16,7 @@ import foundation.url.protocol.UnifiedRpcProtocolBinding
 import foundation.url.protocol.sandbox.BytecodeProtocol
 import foundation.url.protocol.sandbox.BytecodeResponse
 import foundation.url.resolver.UrlProtocol2
+import io.libp2p.core.Connection
 import io.libp2p.core.P2PChannel
 import io.libp2p.core.dsl.host
 import io.libp2p.core.multistream.ProtocolBinding
@@ -26,13 +27,22 @@ import io.libp2p.transport.tcp.TcpTransport
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
-// The measured healthy run took 22.7 seconds; 60 seconds leaves room for node startup.
+// The measured healthy run took 24.6 seconds; 60 seconds gives more than 2x headroom.
 @build.kotlin.annotations.Timeout(60)
 fun bytecodeFetchSurvivesGossipChildFailureTest() {
     val entered = CountDownLatch(1)
     val release = CountDownLatch(1)
+    val bytecodeRequests = AtomicInteger()
+    val refusedChildren = AtomicInteger()
+    val connectionWithBytecode = AtomicReference<Connection>()
     val expected = byteArrayOf(1, 2, 3, 4)
     val rpcBinding = UnifiedRpcProtocolBinding(object : RpcRequestHandler {
         override suspend fun handleRequest(
@@ -40,6 +50,7 @@ fun bytecodeFetchSurvivesGossipChildFailureTest() {
             effectHandler: EffectPropagator
         ): Libp2pRpcProtocol.RpcResponse {
             check(request.method == BytecodeProtocol.METHOD_BYTECODE_REQUEST)
+            bytecodeRequests.incrementAndGet()
             entered.countDown()
             check(release.await(20, TimeUnit.SECONDS)) { "Test did not release bytecode reply" }
             return Libp2pRpcProtocol.RpcResponse.success(
@@ -66,6 +77,13 @@ fun bytecodeFetchSurvivesGossipChildFailureTest() {
             })
         }
     }
+    // Refuse only new children on the connection whose bytecode reply is already in flight.
+    rawServer.addStreamVisitor { child ->
+        if (child.connection === connectionWithBytecode.get()) {
+            refusedChildren.incrementAndGet()
+            child.reset()
+        }
+    }
     val server = rpcBinding.withHostLifecycle(rawServer)
     var client: UrlProtocol2? = null
     val worker = Executors.newSingleThreadExecutor()
@@ -88,11 +106,20 @@ fun bytecodeFetchSurvivesGossipChildFailureTest() {
             }
         }
         check(entered.await(10, TimeUnit.SECONDS)) { "Bytecode request did not reach local provider" }
+        val originalConnection = server.network.connections.single()
+        connectionWithBytecode.set(originalConnection)
         node.broadcastAnnouncement(
             "url://announcement-fixture/", "announcement-fixture", node.getPeerId(),
             emptyList(), emptyList(), emptyList(), emptyMap(), 1
         )
         node.awaitGossipIdle().get(10, TimeUnit.SECONDS)
+        assertTrue(refusedChildren.get() > 0, "The server must refuse a new child on the bytecode connection")
+        assertTrue(
+            node.getGossipSendDiagnostics(peer.peerId).failures > 0,
+            "An unrelated gossip child must actually fail while the bytecode reply is held"
+        )
+        assertFalse(originalConnection.closeFuture().isDone, "The original connection must survive the side failure")
+        assertSame(originalConnection, server.network.connections.single())
         release.countDown()
         val reply = pending.get(10, TimeUnit.SECONDS)
         if (reply.isFailure) {
@@ -101,8 +128,10 @@ fun bytecodeFetchSurvivesGossipChildFailureTest() {
                 reply.exceptionOrNull()
             )
         }
+        assertEquals(1, bytecodeRequests.get(), "The provider must receive the bytecode request exactly once")
         assertContentEquals(expected, reply.getOrThrow().jarBytes)
     } finally {
+        connectionWithBytecode.set(null)
         release.countDown()
         worker.shutdownNow()
         try { client?.close() } finally { server.stop().get(10, TimeUnit.SECONDS) }
