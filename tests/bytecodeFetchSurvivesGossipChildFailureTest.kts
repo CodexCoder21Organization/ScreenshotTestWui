@@ -2,6 +2,7 @@
 @file:WithArtifact("foundation.url:protocol:0.0.1512")
 @file:WithArtifact("org.jetbrains.kotlin:kotlin-stdlib:1.9.22")
 @file:WithArtifact("org.jetbrains.kotlin:kotlin-test:1.9.22")
+@file:WithArtifact("build.kotlin.annotations:build-kotlin-annotations:0.0.4")
 package screenshottest.wui
 
 import build.kotlin.withartifact.WithArtifact
@@ -27,6 +28,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertContentEquals
 
+// The measured healthy run took 22.7 seconds; 60 seconds leaves room for node startup.
+@build.kotlin.annotations.Timeout(60)
 fun bytecodeFetchSurvivesGossipChildFailureTest() {
     val entered = CountDownLatch(1)
     val release = CountDownLatch(1)
