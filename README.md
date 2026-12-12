@@ -55,10 +55,10 @@ listed. On failure, the originating page is rendered directly with an error bann
 service's full message:
 `400` for a missing or malformed field or a locally typed value rejection, `404` for a typed unknown
 session, `409` for a typed wrong-state response, and `502` for a connection or other backend failure.
-The currently pinned UrlResolver wraps exceptions raised inside the remote service as
-`SandboxException` without a structured remote exception type, so those remote validation and state
-errors currently use `502` while still showing the full service message. This transport limitation
-needs a typed exception field before the WUI can distinguish them reliably.
+For sandboxed service calls, a `SandboxException` reporting `java.lang.IllegalArgumentException` or
+`java.lang.IllegalStateException` receives the same action status and message as an in-process
+exception of that type. Other reported classes and failures without a reported class use `502`
+with the sandbox diagnostic message.
 If the WUI cannot establish its API connection while loading `/`, `/workers`, or `/session`, that page
 also returns `502` and shows the connection error.
 A POST that the browser labels as coming from another site (`Sec-Fetch-Site: cross-site` or
@@ -141,7 +141,7 @@ scripts/test.bash --test tests/imageEndpointStreamsExactBytesTest.kts   # a sing
 ```
 
 The tests are end-to-end and self-contained: each starts a real Jetty server via `createServer`
-against an inline fake `ScreenshotTestApi` (no mocks) and exercises the real HTTP surface — the
+against an injected `ScreenshotTestApi` (no mocks) and exercises the real HTTP surface — the
 sessions list with its phases, durations and actions, the worker pool page, the cancel / delete /
 set-max-workers actions (redirects, notices, and every error status with the service's message), the
 verdict table and thumbnail gallery, the chunk-streamed `/image` endpoint
