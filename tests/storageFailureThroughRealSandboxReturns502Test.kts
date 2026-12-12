@@ -213,7 +213,15 @@ fun storageFailureThroughRealSandboxReturns502Test() {
                         else {
                             assertTrue(banner.startsWith("The screenshot service failed to set max workers to 5: "), banner)
                             assertTrue(banner.contains("Cannot save the worker pool: test storage rejected the write."), banner)
-                            println("SANDBOX_STORAGE_BANNER=$banner")
+                            assertEquals(
+                            "The screenshot service failed to set max workers to 5: " +
+                                "Sandboxed code threw an exception: java.lang.InternalError: Exception encountered in implementation of " +
+                                "foundation/url/sjvm/intrinsics/ServiceBridge:rpc(Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map; :\n" +
+                                "foundation.url.resolver.UrlResolutionException: RPC request &#39;setMaxWorkers&#39; failed: INTERNAL_ERROR - " +
+                                "Cannot save the worker pool: test storage rejected the write. cause: null",
+                            banner,
+                            "Other service exception classes must keep the complete sandbox diagnostic.",
+                        )
                         }
                         banners.add(banner)
                         assertTrue(body.contains("value=\"5\""), "The attempted worker limit must remain in the form.")

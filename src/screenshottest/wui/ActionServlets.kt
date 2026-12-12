@@ -1,5 +1,6 @@
 package screenshottest.wui
 
+import foundation.url.protocol.sandbox.SandboxException
 import jakarta.servlet.http.HttpServlet
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
@@ -48,8 +49,8 @@ class CancelSessionServlet : HttpServlet() {
         try {
             api.cancelSession(id, reason)
         } catch (e: Exception) {
-            val (status, prefix) = classifyBackendFailure(e, "cancel session '$id'")
-            renderActionError(resp, target, id, status, "$prefix: ${e.message ?: e.javaClass.name}")
+            val (status, message) = classifyBackendFailure(e, "cancel session '$id'")
+            renderActionError(resp, target, id, status, message)
             return
         }
         redirectWithNotice(resp, target, id, NOTICE_CANCELLED, id)
@@ -78,8 +79,8 @@ class DeleteSessionServlet : HttpServlet() {
         try {
             api.deleteSession(id)
         } catch (e: Exception) {
-            val (status, prefix) = classifyBackendFailure(e, "delete session '$id'")
-            renderActionError(resp, target, id, status, "$prefix: ${e.message ?: e.javaClass.name}")
+            val (status, message) = classifyBackendFailure(e, "delete session '$id'")
+            renderActionError(resp, target, id, status, message)
             return
         }
         redirectWithNotice(resp, target, id, NOTICE_DELETED, id)
@@ -111,13 +112,9 @@ class SetMaxWorkersServlet : HttpServlet() {
         }
         try {
             api.setMaxWorkers(value)
-        } catch (e: IllegalArgumentException) {
-            renderWorkersError(resp, HttpServletResponse.SC_BAD_REQUEST, raw,
-                "The screenshot service rejected max workers $value: ${e.message ?: e.javaClass.name}")
-            return
         } catch (e: Exception) {
-            renderWorkersError(resp, HttpServletResponse.SC_BAD_GATEWAY, raw,
-                "The screenshot service failed to set max workers to $value: ${e.message ?: e.javaClass.name}")
+            val (status, message) = classifyBackendFailure(e, "set max workers to $value", maxWorkers = value)
+            renderWorkersError(resp, status, raw, message)
             return
         }
         resp.status = HttpServletResponse.SC_SEE_OTHER
@@ -139,14 +136,31 @@ class SetMaxWorkersServlet : HttpServlet() {
 }
 
 /**
- * Maps a backend exception from a session action to an HTTP status and a message prefix: the
- * service's documented [IllegalArgumentException] (unknown session) and [IllegalStateException]
- * (wrong state) are the operator's to act on; anything else is an upstream failure.
+ * Uses the service's reported type and message for sandboxed argument/state rejections.
+ * Unreported and other sandbox failures retain their diagnostic message. Worker-limit argument
+ * rejections use 400; session arguments use 404 and session state rejections use 409.
  */
-private fun classifyBackendFailure(e: Exception, action: String): Pair<Int, String> = when (e) {
-    is IllegalArgumentException -> HttpServletResponse.SC_NOT_FOUND to "Could not $action"
-    is IllegalStateException -> HttpServletResponse.SC_CONFLICT to "Could not $action"
-    else -> HttpServletResponse.SC_BAD_GATEWAY to "The screenshot service failed to $action"
+private fun classifyBackendFailure(e: Exception, action: String, maxWorkers: Int? = null): Pair<Int, String> {
+    val sandbox = e as? SandboxException
+    val argument = e is IllegalArgumentException || sandbox?.remoteExceptionClassName == "java.lang.IllegalArgumentException"
+    val state = e is IllegalStateException || sandbox?.remoteExceptionClassName == "java.lang.IllegalStateException"
+    val detail = if (sandbox != null && (argument || state)) {
+        sandbox.remoteExceptionMessage ?: sandbox.remoteExceptionClassName
+    } else {
+        e.message ?: e.javaClass.name
+    }
+    val status = when {
+        maxWorkers != null -> if (argument) HttpServletResponse.SC_BAD_REQUEST else HttpServletResponse.SC_BAD_GATEWAY
+        argument -> HttpServletResponse.SC_NOT_FOUND
+        state -> HttpServletResponse.SC_CONFLICT
+        else -> HttpServletResponse.SC_BAD_GATEWAY
+    }
+    val prefix = when {
+        maxWorkers != null && argument -> "The screenshot service rejected max workers $maxWorkers"
+        status == HttpServletResponse.SC_NOT_FOUND || status == HttpServletResponse.SC_CONFLICT -> "Could not $action"
+        else -> "The screenshot service failed to $action"
+    }
+    return status to "$prefix: $detail"
 }
 
 private fun HttpServlet.renderActionError(
