@@ -141,7 +141,7 @@ scripts/test.bash --test tests/imageEndpointStreamsExactBytesTest.kts   # a sing
 ```
 
 The tests are end-to-end and self-contained: each starts a real Jetty server via `createServer`
-against an inline fake `ScreenshotTestApi` (no mocks) and exercises the real HTTP surface — the
+against an injected `ScreenshotTestApi` (no mocks) and exercises the real HTTP surface — the
 sessions list with its phases, durations and actions, the worker pool page, the cancel / delete /
 set-max-workers actions (redirects, notices, and every error status with the service's message), the
 verdict table and thumbnail gallery, the chunk-streamed `/image` endpoint
