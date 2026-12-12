@@ -13,7 +13,7 @@ import screenshottest.api.ScreenshotTestApi
  * natively marshaled `ByteArray`. Several of these run in parallel when a session page loads its
  * thumbnails, which is the load the WUI must sustain.
  *
- * Image reads, cancellation, worker-pool updates, and their return-page reads use the
+ * Image reads, cancellation, deletion, worker-pool updates, and their return-page reads use the
  * production RPC argument maps and result keys; the remaining calls throw.
  */
 class SandboxedScreenshotTestClient : ScreenshotTestApi {
@@ -55,7 +55,9 @@ class SandboxedScreenshotTestClient : ScreenshotTestApi {
         return result["sessionsJson"]?.toString()
             ?: throw IllegalStateException("Server did not return sessionsJson")
     }
-    override fun deleteSession(sessionId: String): Unit = unsupported("deleteSession")
+    override fun deleteSession(sessionId: String) {
+        ServiceBridge.rpc("deleteSession", mapOf("sessionId" to sessionId))
+    }
 
     private fun unsupported(method: String): Nothing =
         throw UnsupportedOperationException("SandboxedScreenshotTestClient does not implement $method.")
